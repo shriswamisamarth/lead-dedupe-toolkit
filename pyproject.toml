@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "lead-dedupe-toolkit"
+version = "0.1.0"
+description = "Deduplicate sales leads by email, phone, and company"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+[tool.setuptools.packages.find]
+where = ["src"]
