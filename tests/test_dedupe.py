@@ -18,6 +18,25 @@ class DedupeTest(unittest.TestCase):
         ])
         self.assertEqual((len(unique), dup), (1, 1))
 
+    def test_cyrillic_names_match_ignoring_case(self):
+        first = {"company": "Demo", "name": "ТЕСТ"}
+        unique, dup = dedupe([first, {"company": "Demo", "name": "тест"}])
+        self.assertEqual((unique, dup), ([first], 1))
+
+    def test_distinct_cyrillic_suffixes_keep_names_separate(self):
+        leads = [
+            {"company": "Demo", "name": "AБ"},
+            {"company": "Demo", "name": "AВ"},
+        ]
+        self.assertEqual(dedupe(leads), (leads, 0))
+
+    def test_company_and_name_ignore_ascii_punctuation(self):
+        unique, dup = dedupe([
+            {"company": "Demo, Inc.", "name": "Test_1"},
+            {"company": "demo inc", "name": "test-1"},
+        ])
+        self.assertEqual((len(unique), dup), (1, 1))
+
     def test_distinct_leads_kept(self):
         unique, dup = dedupe([
             {"name": "A", "email": "a@example.com"},

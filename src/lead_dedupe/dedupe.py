@@ -14,7 +14,7 @@ def _norm_phone(value):
 
 
 def _norm_text(value):
-    return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
+    return "".join(ch for ch in str(value or "").lower() if ch.isalnum())
 
 
 def lead_key(lead: dict) -> str:
